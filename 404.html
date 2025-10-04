@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Página não encontrada - Anonymous</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <style>
+        .error-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .error-code {
+            font-size: 8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+        
+        .error-message {
+            font-size: 1.5rem;
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+        
+        .error-description {
+            font-size: 1rem;
+            color: #cccccc;
+            margin-bottom: 40px;
+            max-width: 500px;
+        }
+        
+        .error-actions {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        @media (max-width: 768px) {
+            .error-code {
+                font-size: 6rem;
+            }
+            
+            .error-message {
+                font-size: 1.2rem;
+            }
+            
+            .error-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1 class="logo" onclick="window.location.href='index.html'">Anonymous</h1>
+        </header>
+
+        <main class="error-container">
+            <div class="error-code">404</div>
+            <h2 class="error-message">Página não encontrada</h2>
+            <p class="error-description">
+                A página que você está procurando não existe ou foi movida. 
+                Verifique se o endereço está correto ou navegue para uma das páginas disponíveis.
+            </p>
+            
+            <div class="error-actions">
+                <button class="btn btn-primary" onclick="window.location.href='index.html'">
+                    Voltar ao Início
+                </button>
+                <button class="btn btn-secondary" onclick="window.location.href='dashboard.html'">
+                    Ir para Dashboard
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Anonymous System. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Log 404 error for analytics (optional)
+        console.log('404 Error: Page not found -', window.location.href);
+        
+        // Auto-redirect after 10 seconds if no action taken
+        setTimeout(() => {
+            if (confirm('Página não encontrada. Deseja ser redirecionado para a página inicial?')) {
+                window.location.href = 'index.html';
+            }
+        }, 10000);
+    </script>
+</body>
+</html>

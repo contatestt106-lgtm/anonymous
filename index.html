@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anonymous - Sistema de Mensagens Anônimas</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+    <meta name="description" content="Receba mensagens anônimas de forma segura">
+    <meta name="keywords" content="mensagens anônimas, anonymous, seguro, privacidade">
+    <meta name="author" content="Anonymous System">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://seudominio.com/">
+    <meta property="og:title" content="Anonymous - Sistema de Mensagens Anônimas">
+    <meta property="og:description" content="Receba mensagens anônimas de forma segura">
+    <meta property="og:image" content="https://seudominio.com/og-image.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://seudominio.com/">
+    <meta property="twitter:title" content="Anonymous - Sistema de Mensagens Anônimas">
+    <meta property="twitter:description" content="Receba mensagens anônimas de forma segura">
+    <meta property="twitter:image" content="https://seudominio.com/og-image.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZENzAwIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJtMyAyMSAxLjktNS43YTguNSA4LjUgMCAxIDEgMy44IDMuOEwxMiAyMSIvPjwvc3ZnPg==">
+</head>
+<body>
+    <div class="container">
+        <header class="hero-section">
+            <div class="logo-container">
+                <h1 class="logo">Anonymous</h1>
+                <div class="logo-glow"></div>
+            </div>
+            <p class="subtitle">Receba mensagens anônimas de forma segura</p>
+        </header>
+
+        <main class="main-content">
+            <section class="benefits-section">
+                <div class="benefits-grid">
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🔒</div>
+                        <h3>100% Anônimo</h3>
+                        <p>Suas mensagens são completamente anônimas e seguras</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">⚡</div>
+                        <h3>Instantâneo</h3>
+                        <p>Receba e envie mensagens em tempo real</p>
+                    </div>
+                    <div class="benefit-card">
+                        <div class="benefit-icon">🛡️</div>
+                        <h3>Seguro</h3>
+                        <p>Proteção avançada com Firebase Security</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="cta-section">
+                <div class="cta-buttons">
+                    <button class="btn btn-primary" onclick="window.location.href='register.html'">
+                        Criar Conta
+                    </button>
+                    <button class="btn btn-secondary" onclick="window.location.href='login.html'">
+                        Já tenho conta
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2024 Anonymous System. Todos os direitos reservados.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Register Service Worker for PWA
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js')
+                    .then((registration) => {
+                        console.log('SW registered: ', registration);
+                    })
+                    .catch((registrationError) => {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

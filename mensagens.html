@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enviar Mensagem - Anonymous</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+</head>
+<body>
+    <div class="container">
+        <header class="page-header">
+            <h1 class="logo" onclick="window.location.href='index.html'">Anonymous</h1>
+            <h2 class="page-title">Enviar Mensagem Anônima</h2>
+        </header>
+
+        <main class="message-form-container">
+            <div class="target-user-info">
+                <p>Enviando mensagem para: <strong id="targetUsername">Carregando...</strong></p>
+            </div>
+
+            <form id="messageForm" class="message-form">
+                <div class="form-group">
+                    <label for="messageText">Sua mensagem anônima</label>
+                    <textarea 
+                        id="messageText" 
+                        name="messageText" 
+                        placeholder="Digite sua mensagem anônima aqui..."
+                        maxlength="500"
+                        required
+                    ></textarea>
+                    <div class="char-counter">
+                        <span id="charCount">0</span>/500 caracteres
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="sendBtn">
+                    <span class="btn-text">Enviar Mensagem Anônima</span>
+                    <div class="loading-spinner" style="display: none;"></div>
+                </button>
+            </form>
+
+            <div class="message-info">
+                <div class="info-item">
+                    <div class="info-icon">🔒</div>
+                    <div class="info-text">
+                        <h4>100% Anônimo</h4>
+                        <p>Sua identidade permanecerá completamente anônima</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">⚡</div>
+                    <div class="info-text">
+                        <h4>Entrega Instantânea</h4>
+                        <p>A mensagem será entregue imediatamente</p>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="info-icon">🛡️</div>
+                    <div class="info-text">
+                        <h4>Seguro</h4>
+                        <p>Protegido por criptografia avançada</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="success-icon">✅</div>
+            <h3>Mensagem enviada com sucesso!</h3>
+            <p>Sua mensagem anônima foi entregue</p>
+            <button class="btn btn-primary" onclick="sendAnother()">Enviar Outra</button>
+            <button class="btn btn-secondary" onclick="goHome()">Voltar ao Início</button>
+        </div>
+    </div>
+
+    <!-- Error Modal -->
+    <div id="errorModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="error-icon">❌</div>
+            <h3>Erro ao enviar mensagem</h3>
+            <p id="errorMessage">Ocorreu um erro. Tente novamente.</p>
+            <button class="btn btn-primary" onclick="closeErrorModal()">Tentar Novamente</button>
+        </div>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="firebase-functions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

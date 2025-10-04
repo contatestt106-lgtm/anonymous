@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Anonymous</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#000000">
+</head>
+<body>
+    <div class="container">
+        <header class="dashboard-header">
+            <div class="header-left">
+                <h1 class="logo">Anonymous</h1>
+                <span class="welcome-text">Bem-vindo, <span id="userName">Carregando...</span></span>
+            </div>
+            <div class="header-right">
+                <div class="credits-display">
+                    <span class="credits-label">Créditos:</span>
+                    <span class="credits-value" id="userCredits">0</span>
+                </div>
+                <button class="btn btn-logout" onclick="logout()">Sair</button>
+            </div>
+        </header>
+
+        <main class="dashboard-content">
+            <section class="user-info-section">
+                <div class="info-card">
+                    <h3>Seu Link Único</h3>
+                    <div class="link-container">
+                        <input type="text" id="uniqueLink" readonly>
+                        <button class="btn btn-copy" onclick="copyLink()">Copiar</button>
+                    </div>
+                    <p class="link-description">Compartilhe este link para receber mensagens anônimas</p>
+                </div>
+
+                <div class="info-card">
+                    <h3>Estatísticas</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-number" id="totalMessages">0</span>
+                            <span class="stat-label">Mensagens</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-number" id="unreadMessages">0</span>
+                            <span class="stat-label">Não lidas</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="messages-section">
+                <div class="section-header">
+                    <h3>Suas Mensagens</h3>
+                    <button class="btn btn-primary" onclick="openCreditsModal()">Comprar Créditos</button>
+                </div>
+
+                <div id="messagesList" class="messages-list">
+                    <div class="loading-messages">
+                        <div class="loading-spinner"></div>
+                        <p>Carregando mensagens...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Credits Modal -->
+    <div id="creditsModal" class="modal" style="display: none;">
+        <div class="modal-content credits-modal">
+            <div class="modal-header">
+                <h3>Comprar Créditos</h3>
+                <button class="modal-close" onclick="closeCreditsModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="credits-plans">
+                    <div class="plan-card" onclick="buyCredits('plan1')">
+                        <div class="plan-credits">50 Créditos</div>
+                        <div class="plan-price">R$ 9,90</div>
+                        <div class="plan-description">Ideal para começar</div>
+                    </div>
+                    <div class="plan-card popular" onclick="buyCredits('plan2')">
+                        <div class="plan-badge">Mais Popular</div>
+                        <div class="plan-credits">120 Créditos</div>
+                        <div class="plan-price">R$ 19,90</div>
+                        <div class="plan-description">Melhor custo-benefício</div>
+                    </div>
+                    <div class="plan-card" onclick="buyCredits('plan3')">
+                        <div class="plan-credits">250 Créditos</div>
+                        <div class="plan-price">R$ 34,90</div>
+                        <div class="plan-description">Para uso intenso</div>
+                    </div>
+                    <div class="plan-card" onclick="buyCredits('plan4')">
+                        <div class="plan-credits">500 Créditos</div>
+                        <div class="plan-price">R$ 59,90</div>
+                        <div class="plan-description">Pacote premium</div>
+                    </div>
+                    <div class="plan-card" onclick="buyCredits('plan5')">
+                        <div class="plan-credits">1000 Créditos</div>
+                        <div class="plan-price">R$ 99,90</div>
+                        <div class="plan-description">Máximo valor</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Copy Success Modal -->
+    <div id="copyModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3>Link copiado!</h3>
+            <p>O link foi copiado para a área de transferência</p>
+        </div>
+    </div>
+
+    <script src="firebase-config.js"></script>
+    <script src="firebase-functions.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
